@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Суши Раннер — доставка суши, роллов и пиццы, д. Падерина, Слобода, Ново Комарово, по Тюменскому району</title>
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,8 +34,12 @@
   </div>
 
   <div class="container delivery-map">
-    <div class="delivery-map__title">Зона доставки</div>
-    <div class="delivery-map__canvas" id="deliveryMap" aria-label="Карта зоны доставки"></div>
+    <div class="delivery-map__box">
+      <div class="delivery-map__title">Зона доставки</div>
+      <iframe class="delivery-map__canvas" id="deliveryMap" title="Карта зоны доставки"
+        src="https://yandex.ru/map-widget/v1/?ll=65.4988%2C57.0995&z=12&l=map&pt=65.506911%2C57.090431%2Cpm2rdm~65.4946%2C57.1206%2Cpm2rdm~65.5100%2C57.0955%2Cpm2rdm~65.4453%2C57.0826%2Cpm2rdm~65.5523%2C57.0950%2Cpm2rdm"
+        width="100%" height="380" loading="lazy" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
@@ -134,7 +137,6 @@
   </figure>
 </div>
 
-<script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>

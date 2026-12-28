@@ -4,13 +4,6 @@ const CONFIG = {
   maxChatUrl: "https://max.ru/u/f9LHodD0cOIyV6_WqtaiJGiMDx-qXwkSMbn7ebMdlMWl2eGzOk8WztJqZN0"
 };
 
-// ====== ЗОНА ДОСТАВКИ (МЕТКИ НА КАРТЕ) ======
-const DELIVERY_POINTS = [
-  { name: "д. Падерина", lat: 57.0826, lng: 65.4453 },
-  { name: "Слобода", lat: 57.1206, lng: 65.4946 },
-  { name: "Ново Комарово", lat: 57.0946, lng: 65.5090 }
-];
-
 // ====== СОСТОЯНИЕ КОРЗИНЫ ======
 const cart = {}; // id -> { item, qty }
 
@@ -299,43 +292,22 @@ document.getElementById("callOrderBtn").addEventListener("click", (e) => {
 });
 
 // ====== КАРТА ЗОНЫ ДОСТАВКИ ======
+// Виджет Яндекс Карт вставлен в index.html как iframe. На узком экране открываем его отдалённее (z=11),
+// чтобы в кадр помещались д. Падерина, Слобода, Ново Комарово, д. Патрушева и точка ресторана.
 function initDeliveryMap() {
-  const mapEl = document.getElementById("deliveryMap");
-  if (!mapEl) return;
-
-  if (typeof L === "undefined") {
-    // библиотека карты не загрузилась — показываем хотя бы направления доставки
-    const fallback = document.createElement("div");
-    fallback.className = "delivery-map__fallback";
-    fallback.textContent = "Доставка: " + DELIVERY_POINTS.map(p => p.name).join(", ") + ", по Тюменскому району";
-    mapEl.appendChild(fallback);
-    return;
+  const mapFrame = document.getElementById("deliveryMap");
+  if (!mapFrame) return;
+  const narrow = window.matchMedia("(max-width: 720px)");
+  let wasNarrow = null;
+  function syncMapZoom() {
+    if (narrow.matches === wasNarrow) return;
+    wasNarrow = narrow.matches;
+    const src = mapFrame.src.replace(/([?&]z=)\d+/, "$1" + (wasNarrow ? 11 : 12));
+    if (src !== mapFrame.src) mapFrame.src = src;
   }
-
-  const map = L.map(mapEl, {
-    scrollWheelZoom: false, // колесо мыши листает страницу, а не карту
-    dragging: !window.matchMedia("(pointer: coarse)").matches // на телефоне карта не перехватывает свайп
-  });
-  map.zoomControl.setPosition("topright");
-
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-  }).addTo(map);
-
-  DELIVERY_POINTS.forEach(point => {
-    L.marker([point.lat, point.lng], {
-      interactive: false,
-      icon: L.divIcon({
-        className: "map-pin-wrap",
-        html: `<span class="map-pin"></span><span class="map-pin__label">${point.name}</span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 31] // остриё метки стоит точно на точке
-      })
-    }).addTo(map);
-  });
-
-  map.fitBounds(L.latLngBounds(DELIVERY_POINTS.map(p => [p.lat, p.lng])), { padding: [56, 56] });
+  syncMapZoom();
+  // телефон повернули / окно сузили — перезагружаем виджет с другим масштабом
+  window.addEventListener("resize", syncMapZoom);
 }
 
 // ====== ВЫСОТА ШАПКИ (ОТ НЕЁ ЛИПНЕТ НАВИГАЦИЯ КАТЕГОРИЙ) ======
