@@ -291,25 +291,6 @@ document.getElementById("callOrderBtn").addEventListener("click", (e) => {
   navigator.clipboard.writeText(buildCallSummary()).catch(() => {});
 });
 
-// ====== КАРТА ЗОНЫ ДОСТАВКИ ======
-// Виджет Яндекс Карт вставлен в index.html как iframe. На узком экране открываем его отдалённее (z=11),
-// чтобы в кадр помещались д. Падерина, Слобода, Ново Комарово, д. Патрушева и точка ресторана.
-function initDeliveryMap() {
-  const mapFrame = document.getElementById("deliveryMap");
-  if (!mapFrame) return;
-  const narrow = window.matchMedia("(max-width: 720px)");
-  let wasNarrow = null;
-  function syncMapZoom() {
-    if (narrow.matches === wasNarrow) return;
-    wasNarrow = narrow.matches;
-    const src = mapFrame.src.replace(/([?&]z=)\d+/, "$1" + (wasNarrow ? 11 : 12));
-    if (src !== mapFrame.src) mapFrame.src = src;
-  }
-  syncMapZoom();
-  // телефон повернули / окно сузили — перезагружаем виджет с другим масштабом
-  window.addEventListener("resize", syncMapZoom);
-}
-
 // ====== ВЫСОТА ШАПКИ (ОТ НЕЁ ЛИПНЕТ НАВИГАЦИЯ КАТЕГОРИЙ) ======
 const headerEl = document.querySelector(".header");
 function syncHeaderHeight() {
@@ -321,5 +302,4 @@ window.addEventListener("resize", syncHeaderHeight);
 // ====== СТАРТ ======
 renderMenu();
 renderCart();
-initDeliveryMap();
 syncHeaderHeight();
