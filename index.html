@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Суши Раннер — доставка суши, роллов и пиццы, д. Патрушева, Ново Комарово, Тюменский район</title>
+<title>Суши Раннер — доставка суши, роллов и пиццы, д. Падерина, Слобода, Ново Комарово, по Тюменскому району</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,19 +29,24 @@
   <div class="hero__glow"></div>
   <div class="container hero__inner">
     <span class="hero__badge">Работаем с 12:00 до 23:00 · понедельник и вторник — выходные</span>
-    <h1>Суши Раннер — ресторан доставки японской кухни<br>Доставка в д. Патрушева, Ново Комарово, Тюменский район</h1>
+    <h1>Суши Раннер — ресторан доставки японской кухни<br>Доставка в д. Падерина, Слобода, Ново Комарово, <span class="nowrap">по Тюменскому району</span></h1>
     <p>Готовим с душой, привозим быстро. Оплата наличными или картой курьеру</p>
     <a href="#menu" class="hero__cta">Смотреть меню ↓</a>
+  </div>
+
+  <div class="container delivery-map">
+    <div class="delivery-map__title">Зона доставки</div>
+    <div class="delivery-map__canvas" id="deliveryMap" aria-label="Карта зоны доставки"></div>
   </div>
 </section>
 
 <div class="marquee">
   <div class="marquee__track">
     <span class="marquee__item">🍣 У нас вкусные не только суши, но и цены</span>
-    <span class="marquee__item">🚚 Доставка в д. Патрушева, Ново Комарово, Тюменский район</span>
+    <span class="marquee__item">🚚 Доставка в д. Падерина, Слобода, Ново Комарово, по Тюменскому району</span>
     <span class="marquee__item">🍕 Роллы, сеты и пицца в одном заказе</span>
     <span class="marquee__item">🍣 У нас вкусные не только суши, но и цены</span>
-    <span class="marquee__item">🚚 Доставка в д. Патрушева, Ново Комарово, Тюменский район</span>
+    <span class="marquee__item">🚚 Доставка в д. Падерина, Слобода, Ново Комарово, по Тюменскому району</span>
     <span class="marquee__item">🍕 Роллы, сеты и пицца в одном заказе</span>
   </div>
 </div>
@@ -128,6 +134,7 @@
   </figure>
 </div>
 
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>
