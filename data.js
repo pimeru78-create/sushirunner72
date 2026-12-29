@@ -48,7 +48,7 @@ const MENU = [
       { id: "s9", name: "Сет на четверых", weight: "2 кг", price: 3000, desc: "Калифорния с лососем, лава с лососем, Филадельфия Лайт, темпура с курицей, эби маки, запечённый с угрём", img: "images/set-na-chetveryh.jpg" },
       { id: "s10", name: "Сет на двоих", weight: "650 г", price: 999, desc: "Филка, эби маки, ролл с кунжутом и лососем", img: "images/set-na-dvoih.jpg" },
       { id: "s11", name: "Сет Надежда", weight: "1 кг", price: 1499, desc: "Филка, чука чука, лава с лососем, капа маки", img: "images/set-nadezhda.jpg" },
-      { id: "s12", name: "Сет Стипендиальный с жареным лососем", weight: "700 г", price: 999, desc: "", img: "images/set-stipendialnyy.jpg" },
+      { id: "s12", name: "Сет Студенческий с жареным лососем", weight: "700 г", price: 999, desc: "", img: "images/set-studentskiy.jpg" },
       { id: "s13", name: "Самурай", weight: "750 г", price: 999, desc: "", img: "images/samurai.jpg" }
     ]
   },
